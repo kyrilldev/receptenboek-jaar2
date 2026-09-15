@@ -2,69 +2,65 @@
 
 Repository voor het project OOSDD Periode 1. Beheert recepten, bereidingsstappen, ingrediënten en statistieken binnen een gelaagde C# console-architectuur.
 
+Documentatie (canvassen, requirements, code reviews) staat in de GitLab-wiki van dit project (**Plan → Wiki**).
+
 ---
 
 ## Branching-strategie (Gitflow)
 
-Binnen dit project werken we volgens Gitflow[cite: 5]. Direct pushen naar `main` of `develop` is niet toegestaan; alle codewijzigingen verlopen via pull requests[cite: 5].
+Binnen dit project werken we volgens Gitflow. Direct pushen naar `main` of `develop` is niet toegestaan; alle codewijzigingen verlopen via merge requests.
 
 ### Vaste branches
-* **`main`**: Bevat uitsluitend stabiele, geteste code voorzien van een release-tag volgens Semantic Versioning (SemVer)[cite: 5].
-* **`develop`**: Centrale integratiebranch voor afgeronde functionaliteiten[cite: 5].
+* **`main`**: Bevat uitsluitend stabiele, geteste code voorzien van een tag.
+* **`develop`**: Centrale integratiebranch voor afgeronde functionaliteiten.
 
 ### Tijdelijke branches
-* **`feature/<usecase-id>-<korte-beschrijving>`**
-  * Bronbranch: `develop`[cite: 5]
-  * Doelbranch: `develop` (via PR)[cite: 5]
-  * Voorbeeld: `feature/uc01-recept-toevoegen`[cite: 5]
+* **`feature/<id>-<korte-beschrijving>`**
+  * Bronbranch: `develop`
+  * Doelbranch: `develop` (via merge request)
+  * Voorbeeld: `feature/feat-05-json-persistentie`
 * **`release/vX.Y.Z`**
-  * Bronbranch: `develop`[cite: 5]
-  * Doelbranch: `main` (inclusief tag) én `develop`[cite: 5]
+  * Bronbranch: `develop`
+  * Doelbranch: `main` (inclusief tag) én `develop`
 * **`hotfix/vX.Y.Z`**
-  * Bronbranch: `main`[cite: 5]
-  * Doelbranch: `main` én `develop`[cite: 5]
+  * Bronbranch: `main`
+  * Doelbranch: `main` én `develop`
 
 ---
 
 ## Commit-standaarden
 
-We volgen de Conventional Commits-specificatie:
-* `feat:` Nieuwe functionaliteit (bijv. `feat: berekening gemiddelde bereidingstijd toevoegen`)
+We volgen Conventional Commits: `type(scope): beschrijving`
+* `feat:` Nieuwe functionaliteit (bijv. `feat(zoeken): toon melding bij onbekend recept (REQ-07)`)
 * `fix:` Bugfix (bijv. `fix: null reference bij leeg ingredient afvangen`)
-* `test:` Tests toevoegen of aanpassen (bijv. `test: a3-unittests voor ReceptenStatistiekService`)[cite: 4]
-* `docs:` Wijzigingen in documentatie of canvas (bijv. `docs: probleemanalyse bijwerken`)[cite: 1]
-* `refactor:` Code optimaliseren zonder functionele impact
+* `test:` Tests toevoegen of aanpassen (bijv. `test: unittests voor ReceptenStatistiekService`)
+* `docs:` Wijzigingen in documentatie (bijv. `docs: readme bijwerken`)
+* `refactor:` Code herstructureren zonder functionele impact
+
+Noem waar mogelijk het Feature/US/REQ/AC-id in de commit.
 
 ---
 
-## Pull Request-proces
+## Merge request-proces
 
-Elke bijdrage aan de codebase doorloopt de volgende stappen:
-
-1. **Aanmaken:** Open een PR vanaf de feature-branch naar `develop`[cite: 5].
-2. **Documenteren:** Koppel het betreffende issue- of usecase-nummer, vat de wijzigingen samen en verwijs naar de uitgevoerde tests[cite: 5].
-3. **Pipeline-validatie:** De CI-pipeline moet foutloos bouwen en alle tests moeten slagen[cite: 4, 5].
-4. **Peer review:** Minimaal één teamlid inspecteert de code op SRP, modulariteit en code smells conform de HBO-ICT richtlijnen[cite: 3]. Feedback wordt verwerkt en traceerbaar vastgelegd in de PR[cite: 3].
-5. **Afronding:** Na goedkeuring wordt de PR gemerged en de feature-branch direct verwijderd[cite: 5].
+1. **Aanmaken:** Open een merge request vanaf de feature-branch naar `develop`.
+2. **Documenteren:** Koppel het issue of requirement-id, vat de wijzigingen samen en verwijs naar de tests.
+3. **Validatie:** `dotnet build` en `dotnet test` slagen zonder fouten.
+4. **Peer review:** Minimaal één teamlid controleert de code op SRP, modulariteit en code smells. Feedback wordt verwerkt in het merge request.
+5. **Afronding:** Na goedkeuring wordt het merge request gemerged en de feature-branch verwijderd.
 
 ---
 
 ## Lokale configuratie
 
 ### Vereisten
-* .NET SDK 8.0 of hoger
-* Visual Studio 2022 of JetBrains Rider[cite: 3]
+* .NET SDK 9.0
+* Visual Studio 2022 of JetBrains Rider
 
-### Setup en synchronisatie
+### Setup
 ```bash
-# Clone de repository
-git clone <URL-VAN-REPO>
-cd Receptenboek
-
-# Koppel de upstream-bron (bij een fork)
-git remote add upstream <URL-VAN-UPSTREAM-REPO>
-git remote -v
-
-# Valideer build en tests
+git clone https://gitlab.windesheim.nl/org.hbo-ict/se/oosdd/v26_almere/leerteams/b7/kyrill-oosterveen-s1221704.git
+cd kyrill-oosterveen-s1221704
 dotnet build
 dotnet test
+```
