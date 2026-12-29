@@ -1,70 +1,48 @@
 # Receptenboek
 
-Repository voor het project OOSDD Periode 1. Beheert recepten, bereidingsstappen, ingrediënten en statistieken binnen een gelaagde C# console-architectuur.
+Een consoleapplicatie in C# om recepten te beheren, te doorzoeken en om te rekenen naar het aantal personen. Gemaakt voor het vak OOSDD in het tweede jaar van HBO-ICT aan Windesheim Almere.
 
----
+[![tests](https://github.com/kyrilldev/receptenboek-jaar2/actions/workflows/tests.yml/badge.svg)](https://github.com/kyrilldev/receptenboek-jaar2/actions/workflows/tests.yml)
 
-## Branching-strategie (Gitflow)
+## Wat het kan
 
-Binnen dit project werken we volgens Gitflow[cite: 5]. Direct pushen naar `main` of `develop` is niet toegestaan; alle codewijzigingen verlopen via pull requests[cite: 5].
+- Recepten bekijken, toevoegen en verwijderen
+- Zoeken op naam, omschrijving of ingrediënt
+- Hoeveelheden en kcal omrekenen naar 1 tot 100 personen
+- Plantaardige alternatieven gebruiken, inclusief aangepaste kcal
+- Recepten bewaren in een JSON-bestand; bij een beschadigd bestand laadt de app de standaardrecepten
 
-### Vaste branches
-* **`main`**: Bevat uitsluitend stabiele, geteste code voorzien van een release-tag volgens Semantic Versioning (SemVer)[cite: 5].
-* **`develop`**: Centrale integratiebranch voor afgeronde functionaliteiten[cite: 5].
+## Opbouw
 
-### Tijdelijke branches
-* **`feature/<usecase-id>-<korte-beschrijving>`**
-  * Bronbranch: `develop`[cite: 5]
-  * Doelbranch: `develop` (via PR)[cite: 5]
-  * Voorbeeld: `feature/uc01-recept-toevoegen`[cite: 5]
-* **`release/vX.Y.Z`**
-  * Bronbranch: `develop`[cite: 5]
-  * Doelbranch: `main` (inclusief tag) én `develop`[cite: 5]
-* **`hotfix/vX.Y.Z`**
-  * Bronbranch: `main`[cite: 5]
-  * Doelbranch: `main` én `develop`[cite: 5]
+| Laag | Inhoud |
+| --- | --- |
+| `Domain` | Recepten, ingrediënten en bereidingsstappen, met een factory voor de recepttypen |
+| `Application` | De repository-interface en de service voor statistieken |
+| `Infrastructure` | Opslag in JSON |
+| `Presentation` | Het consolemenu en de weergave |
+| `Receptenboek.Tests` | Unittests met xUnit |
 
----
+Het domeinmodel staat in [`docs/ontwerp/Domeinmodel.png`](docs/ontwerp/Domeinmodel.png).
 
-## Commit-standaarden
+## Zelf draaien
 
-We volgen de Conventional Commits-specificatie:
-* `feat:` Nieuwe functionaliteit (bijv. `feat: berekening gemiddelde bereidingstijd toevoegen`)
-* `fix:` Bugfix (bijv. `fix: null reference bij leeg ingredient afvangen`)
-* `test:` Tests toevoegen of aanpassen (bijv. `test: a3-unittests voor ReceptenStatistiekService`)[cite: 4]
-* `docs:` Wijzigingen in documentatie of canvas (bijv. `docs: probleemanalyse bijwerken`)[cite: 1]
-* `refactor:` Code optimaliseren zonder functionele impact
+Je hebt de .NET 9 SDK nodig.
 
----
-
-## Pull Request-proces
-
-Elke bijdrage aan de codebase doorloopt de volgende stappen:
-
-1. **Aanmaken:** Open een PR vanaf de feature-branch naar `develop`[cite: 5].
-2. **Documenteren:** Koppel het betreffende issue- of usecase-nummer, vat de wijzigingen samen en verwijs naar de uitgevoerde tests[cite: 5].
-3. **Pipeline-validatie:** De CI-pipeline moet foutloos bouwen en alle tests moeten slagen[cite: 4, 5].
-4. **Peer review:** Minimaal één teamlid inspecteert de code op SRP, modulariteit en code smells conform de HBO-ICT richtlijnen[cite: 3]. Feedback wordt verwerkt en traceerbaar vastgelegd in de PR[cite: 3].
-5. **Afronding:** Na goedkeuring wordt de PR gemerged en de feature-branch direct verwijderd[cite: 5].
-
----
-
-## Lokale configuratie
-
-### Vereisten
-* .NET SDK 8.0 of hoger
-* Visual Studio 2022 of JetBrains Rider[cite: 3]
-
-### Setup en synchronisatie
 ```bash
-# Clone de repository
-git clone <URL-VAN-REPO>
-cd Receptenboek
+git clone https://github.com/kyrilldev/receptenboek-jaar2.git
+cd receptenboek-jaar2
+dotnet run --project Receptenboek.csproj
+dotnet test Receptenboek.sln
+```
 
-# Koppel de upstream-bron (bij een fork)
-git remote add upstream <URL-VAN-UPSTREAM-REPO>
-git remote -v
+## Werkwijze
 
-# Valideer build en tests
-dotnet build
-dotnet test
+Het project volgt Gitflow. Wijzigingen gaan via pull requests, niet rechtstreeks naar `main` of `develop`.
+
+- `main` bevat stabiele, geteste code
+- `develop` brengt afgeronde onderdelen samen
+- `feature/<usecase-id>-<beschrijving>` start vanaf `develop` en gaat daar via een pull request naar terug
+- `release/vX.Y.Z` start vanaf `develop` en gaat naar `main` en `develop`
+- `hotfix/vX.Y.Z` start vanaf `main` en gaat naar `main` en `develop`
+
+Commits volgen Conventional Commits: `feat`, `fix`, `test`, `docs` en `refactor`.
